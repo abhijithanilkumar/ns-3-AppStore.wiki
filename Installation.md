@@ -1,0 +1,27 @@
+# Installation
+
+## Prerequisites
+
+* Python 2.7.12
+* python-pip
+* python-virtualenv
+
+## Installation
+
+1. Clone the repository.
+2. Move to the main directory. Setup the virtual environment.    
+    `virtualenv <name>`
+
+3. Activate the virtual environment.    
+    `. <path-to-venv>/bin/activate`
+
+4. Install the python packages required.  
+    `pip install -r requirements.txt`
+
+5. Move to `appstore` directory. Setup the database.  
+    `python manage.py makemigrations`    
+    `python manage.py migrate`
+
+6. Run the server.    
+    `python manage.py runserver <port>`    
+   By default, the site opens up in port 8000.
