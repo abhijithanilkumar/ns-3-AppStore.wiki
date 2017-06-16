@@ -22,6 +22,11 @@
     `python manage.py makemigrations`    
     `python manage.py migrate`
 
+   To create a new superuser, use the following command :   
+   `python manage.py createsuperuser`
+
 6. Run the server.    
     `python manage.py runserver <port>`    
-   By default, the site opens up in port 8000.
+   By default, the site opens up in port `8000`.
+
+NOTE : The Django Admin site can be accessed at `localhost:<port>/admin/`. Login using a superuser account.
