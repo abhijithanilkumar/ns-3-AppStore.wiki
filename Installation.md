@@ -5,8 +5,9 @@
 * Python 2.7.12
 * python-pip
 * python-virtualenv
+* ElasticSearch 2.x
 
-## Installation
+## Quickstart
 
 1. Clone the repository.
 2. Move to the main directory. Setup the virtual environment.    
@@ -30,3 +31,4 @@
    By default, the site opens up in port `8000`.
 
 NOTE : The Django Admin site can be accessed at `localhost:<port>/admin/`. Login using a superuser account.
+To use the Search feature, ElasticSearch needs to be setup. Refer the Developer Documentation for more details.
