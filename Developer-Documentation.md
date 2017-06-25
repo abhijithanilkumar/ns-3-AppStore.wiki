@@ -85,7 +85,11 @@ ExecStart=/<path-to-appstore>/ns-3-AppStore/venv/bin/gunicorn --workers 3 --bind
 WantedBy=multi-user.target
 
 ```  
-
+4. Now start `gunicorn` service and enable it :    
+```  
+sudo systemctl start gunicorn
+sudo systemctl enable gunicorn
+```
 ### Setting up nginx
 Here, we will demonstrate how to setup gunicorn on a CentOS 7 system. Setup with other linux distributions might vary slightly.
 1. Install `nginx` using the following command :     
@@ -117,4 +121,15 @@ http {
 }
 
         . . .
+```
+4. Now manage user permissions and test `nginx` configuration :   
+```
+sudo usermod -a -G user nginx   
+chmod 710 /home/user   
+sudo nginx -t
+```
+5. Now start `nginx` service and enable it :   
+```
+sudo systemctl start nginx   
+sudo systemctl enable nginx
 ```
