@@ -66,7 +66,8 @@ The website can be deployed using any standard webserver, `Apache2`, `Nginx`, et
 
 ### Setting up gunicorn
 Here, we will demonstrate how to setup gunicorn on a CentOS 7 system. Setup with other linux distributions might vary slightly.
-1. Install `gunicorn` using the following command :    
+1. Install `gunicorn` using the following command :   
+```pip install gunicorn```   
 2. To setup `gunicorn` as a service, edit the following file : `/etc/systemd/system/gunicorn.service` 
 3. Sample setup :  
 ```
@@ -86,3 +87,34 @@ WantedBy=multi-user.target
 ```  
 
 ### Setting up nginx
+Here, we will demonstrate how to setup gunicorn on a CentOS 7 system. Setup with other linux distributions might vary slightly.
+1. Install `nginx` using the following command :     
+```sudo yum install nginx```   
+2. To setup `nginx` as a service, edit the following file : `/etc/nginx/nginx.conf`   
+3. Sample `nginx.conf` file :    
+```
+http {
+    . . .
+
+    include /etc/nginx/conf.d/*.conf;
+
+    server {
+    listen 80;
+    server_name server_domain_or_IP;
+
+    location = /favicon.ico { access_log off; log_not_found off; }
+    location /static/ {
+        root /<path-to-appstore>/ns-3-AppStore/site;
+    }
+
+    location / {
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://unix:/<path-to-appstore>/ns-3-AppStore/src/appstore.sock;
+    }
+}
+
+        . . .
+```
