@@ -133,3 +133,5 @@ sudo nginx -t
 sudo systemctl start nginx   
 sudo systemctl enable nginx
 ```
+
+### Setup Django for Production
