@@ -135,3 +135,15 @@ sudo systemctl enable nginx
 ```
 
 ### Setup Django for Production
+
+By default, the Django Project setup is suitable for development. For production deployment, several changes need to be made. The project uses Edge which provides a separate production settings file. That file is used by the `wsgi` application.
+
+1. Make sure that `settings.production` is being used inside the `wsgi` file.
+2. To render the static files properly, it needs to be collected in place. This can be done by the following command :    
+   ```$ python manage.py collectstatic```   
+   NOTE : If you receive errors regarding static root, edit the `manage.py` file to use `settings.production` rather that `settings.development`.
+3. In the production settings, `ALLOWED_HOSTS` variable needs to be modified to allow the server_name/IP. Modify the variable in `settings/production.py`. For example :     
+   ```ALLOWED_HOSTS = ['ns-apps.ee.washington.edu']```
+
+
+By following the above instructions, a production deployment of the App Store can be created. If you have any issues during setup, please raise an issue or contact the contributors.
