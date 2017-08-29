@@ -1,8 +1,10 @@
-This section explains the User workflows in the website. This section will be useful to regular ns-3 users or developers or maintainers who interact with the website. The web application is currently deployed at [ns-apps.ee.washington.edu](http://ns-apps.ee.washington.edu/).
+This section explains the User workflows in the website. This section will be useful to regular ns-3 users or developers or maintainers who interact with the website. A test version of the web application is currently deployed at [ns-apps.ee.washington.edu](http://ns-apps.ee.washington.edu/).
 
 ### What are ns-3 apps?
 
 'Apps' is just a colloquial term for what ns-3 calls a module or a group of modules.  The ns-3 app store is a browsable front-end tool for users to find modules of interest.  The end result is for users to download, configure, and build the set of modules of interest.
+
+In most scenarios (outside of ns-3), downloadable 'apps' are executable binaries or runtime plugins, and the act of downloading an app makes it immediately available for use on the user's system.  ns-3, however, is distributed as source code, and the user is responsible for compiling the code.  This extends also to ns-3 apps (modules); the act of downloading does not directly result in a runnable extension.  Instead, installing an app means that the user has the source code available to combine with other modules, ready to build.
 
 ### ns-3 User
 ns-3 Users are the primary target audience of this App Store. Users will be able to search for different Apps/Modules available in ns-3, visit the individual App pages and download them.
