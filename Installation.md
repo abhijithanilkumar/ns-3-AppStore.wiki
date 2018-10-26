@@ -19,14 +19,17 @@
 4. Install the python packages required.  
     `pip install -r requirements.txt`
 
-5. Move to `appstore` directory. Setup the database.  
+5. Setup the local environment.
+    `cp appstore/settings/local.sample.env appstore/settings/local.env`
+
+6. Move to `src` directory. Setup the database.  
     `python manage.py makemigrations`    
     `python manage.py migrate`
 
    To create a new superuser, use the following command :   
    `python manage.py createsuperuser`
 
-6. Run the server.    
+7. Run the server.    
     `python manage.py runserver <port>`    
    By default, the site opens up in port `8000`.
 
