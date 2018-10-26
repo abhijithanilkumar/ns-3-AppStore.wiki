@@ -19,7 +19,7 @@
 4. Install the python packages required.  
     `pip install -r requirements.txt`
 
-5. Setup the local environment.
+5. Setup the local environment.  
     `cp appstore/settings/local.sample.env appstore/settings/local.env`
 
 6. Move to `src` directory. Setup the database.  
